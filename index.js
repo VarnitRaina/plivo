@@ -6,11 +6,12 @@ const plivo = require('plivo');
 const app = express();
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
+app.use(express.static('public'));
 
 const PORT = process.env.PORT || 3000;
 const AUTH_ID = process.env.PLIVO_AUTH_ID;
 const AUTH_TOKEN = process.env.PLIVO_AUTH_TOKEN;
-const PHONE_NUMBER = process.env.PLIVO_SOURCE_NUMBER; 
+const PHONE_NUMBER = process.env.PLIVO_SOURCE_NUMBER;
 
 if (!AUTH_ID || !AUTH_TOKEN) {
     console.warn("⚠️  WARNING: PLIVO_AUTH_ID or PLIVO_AUTH_TOKEN is missing in .env");
